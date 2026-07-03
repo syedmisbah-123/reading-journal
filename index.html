@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ریڈنگ جرنل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papyrus: #ECE0C4;
+    --papyrus-dark: #DCCB9F;
+    --ink: #2E2013;
+    --ink-soft: #5B4A34;
+    --lapis: #1F4E6B;
+    --lapis-deep: #163A50;
+    --gold: #B8862E;
+    --gold-bright: #D6A94A;
+    --card: #F6EFDB;
+    --shadow: rgba(46,32,19,0.18);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at top left, rgba(184,134,46,0.10), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(31,78,107,0.08), transparent 55%),
+      var(--papyrus);
+    font-family: 'Noto Naskh Arabic', serif;
+    color: var(--ink);
+    padding: 28px 16px 60px;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  header.top {
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  header.top::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 3px;
+    margin: 14px auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  h1 {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--lapis-deep);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 22px 0 6px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--papyrus-dark);
+    border-radius: 10px;
+    padding: 10px 18px;
+    text-align: center;
+    min-width: 90px;
+    box-shadow: 0 2px 6px var(--shadow);
+  }
+
+  .stat .num {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--lapis);
+    display: block;
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+
+  .stat .label { font-size: 0.78rem; color: var(--ink-soft); }
+
+  .add-bar {
+    display: flex;
+    gap: 8px;
+    margin: 26px 0 18px;
+  }
+
+  .add-bar input {
+    flex: 1;
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1rem;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--papyrus-dark);
+    background: var(--card);
+    color: var(--ink);
+    outline: none;
+    text-align: right;
+  }
+  .add-bar input:focus { border-color: var(--gold); }
+
+  .btn {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 0.95rem;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: none;
+    background: var(--lapis);
+    color: var(--papyrus);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--lapis-deep); }
+  .btn:active { transform: scale(0.97); }
+  .btn.secondary {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1.5px solid var(--papyrus-dark);
+  }
+  .btn.secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .btn.small { padding: 7px 14px; font-size: 0.85rem; }
+  .btn.gold { background: var(--gold); color: var(--card); }
+  .btn.gold:hover { background: #9c7326; }
+
+  .chapters { display: flex; flex-direction: column; gap: 14px; }
+
+  .chapter {
+    background: var(--card);
+    border: 1px solid var(--papyrus-dark);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px var(--shadow);
+    overflow: hidden;
+  }
+
+  .chapter-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+
+  .check-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--card);
+    background: transparent;
+    transition: background 0.15s;
+  }
+  .check-circle.done { background: var(--gold); }
+
+  .chapter-title {
+    flex: 1;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .chapter-date {
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .page-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .page-row label {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .page-input {
+    width: 90px;
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 0.9rem;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--papyrus-dark);
+    background: #FBF6E9;
+    color: var(--ink);
+    outline: none;
+    text-align: center;
+  }
+  .page-input:focus { border-color: var(--gold); }
+
+  .page-badge {
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    background: var(--papyrus-dark);
+    padding: 2px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .arrow {
+    color: var(--ink-soft);
+    transition: transform 0.2s ease;
+    font-size: 0.9rem;
+  }
+  .arrow.open { transform: rotate(90deg); }
+
+  .chapter-body {
+    display: none;
+    padding: 4px 16px 18px;
+    border-top: 1px dashed var(--papyrus-dark);
+  }
+  .chapter-body.open { display: block; }
+
+  .recall-label {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 12px 0 6px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 0.98rem;
+    line-height: 1.9;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--papyrus-dark);
+    background: #FBF6E9;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+    text-align: right;
+  }
+  textarea:focus { border-color: var(--gold); }
+
+  .body-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  .save-status {
+    font-size: 0.78rem;
+    color: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .save-status.show { opacity: 1; }
+
+  .empty {
+    text-align: center;
+    color: var(--ink-soft);
+    padding: 40px 20px;
+    font-size: 0.95rem;
+  }
+
+  .del-link {
+    background: none;
+    border: none;
+    color: #a24b3d;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: 'Noto Naskh Arabic', serif;
+  }
+  .del-link:hover { text-decoration: underline; }
+
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>ریڈنگ جرنل</h1>
+    <div class="subtitle">ہر باب پڑھیں، پھر کتاب بند کر کے اپنے الفاظ میں لکھیں</div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat"><span class="num" id="statTotal">۰</span><span class="label">ابواب</span></div>
+    <div class="stat"><span class="num" id="statDone">۰</span><span class="label">مکمل</span></div>
+    <div class="stat"><span class="num" id="statStreak">۰</span><span class="label">اس ہفتے</span></div>
+  </div>
+
+  <div class="add-bar">
+    <input type="text" id="newChapterInput" placeholder="نیا باب کا نام لکھیں...">
+    <button class="btn gold" id="addBtn">اضافہ کریں</button>
+  </div>
+
+  <div class="chapters" id="chaptersList"></div>
+  <div class="empty" id="emptyState" style="display:none;">ابھی کوئی باب شامل نہیں۔ اوپر باب کا نام لکھ کر شروع کریں۔</div>
+
+  <footer>یہ نوٹس صرف آپ کے لیے محفوظ ہیں</footer>
+</div>
+
+<script>
+const KEY = 'sinuhe-chapters';
+let chapters = [];
+let openId = null;
+
+const listEl = document.getElementById('chaptersList');
+const emptyEl = document.getElementById('emptyState');
+const input = document.getElementById('newChapterInput');
+
+function toUrduNum(n) {
+  const map = {'0':'۰','1':'۱','2':'۲','3':'۳','4':'۴','5':'۵','6':'۶','7':'۷','8':'۸','9':'۹'};
+  return String(n).split('').map(c => map[c] || c).join('');
+}
+
+function formatDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const months = ['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+  return `${toUrduNum(d.getDate())} ${months[d.getMonth()]}`;
+}
+
+async function loadChapters() {
+  try {
+    const res = await window.storage.get(KEY, false);
+    chapters = res ? JSON.parse(res.value) : [];
+  } catch (e) {
+    chapters = [];
+  }
+  render();
+}
+
+async function saveChapters() {
+  try {
+    await window.storage.set(KEY, JSON.stringify(chapters), false);
+  } catch (e) {
+    console.error('Save failed', e);
+  }
+}
+
+function addChapter() {
+  const title = input.value.trim();
+  if (!title) return;
+  const chapter = {
+    id: Date.now().toString(),
+    title,
+    done: false,
+    doneDate: null,
+    notes: ''
+  };
+  chapters.unshift(chapter);
+  input.value = '';
+  saveChapters();
+  render();
+}
+
+function toggleDone(id) {
+  const c = chapters.find(c => c.id === id);
+  if (!c) return;
+  c.done = !c.done;
+  c.doneDate = c.done ? new Date().toISOString() : null;
+  saveChapters();
+  render();
+}
+
+function toggleOpen(id) {
+  openId = openId === id ? null : id;
+  render();
+}
+
+function updateNotes(id, val) {
+  const c = chapters.find(c => c.id === id);
+  if (!c) return;
+  c.notes = val;
+}
+
+function saveNotes(id, btnStatusEl) {
+  saveChapters();
+  if (btnStatusEl) {
+    btnStatusEl.classList.add('show');
+    setTimeout(() => btnStatusEl.classList.remove('show'), 1500);
+  }
+}
+
+function deleteChapter(id) {
+  chapters = chapters.filter(c => c.id !== id);
+  saveChapters();
+  render();
+}
+
+function updateStats() {
+  document.getElementById('statTotal').textContent = toUrduNum(chapters.length);
+  const done = chapters.filter(c => c.done).length;
+  document.getElementById('statDone').textContent = toUrduNum(done);
+  const weekAgo = Date.now() - 7*24*60*60*1000;
+  const thisWeek = chapters.filter(c => c.done && c.doneDate && new Date(c.doneDate).getTime() > weekAgo).length;
+  document.getElementById('statStreak').textContent = toUrduNum(thisWeek);
+}
+
+function render() {
+  updateStats();
+  listEl.innerHTML = '';
+  emptyEl.style.display = chapters.length === 0 ? 'block' : 'none';
+
+  chapters.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'chapter';
+
+    const isOpen = openId === c.id;
+
+    div.innerHTML = `
+      <div class="chapter-head">
+        <div class="check-circle ${c.done ? 'done' : ''}" data-check="${c.id}">${c.done ? '✓' : ''}</div>
+        <div class="chapter-title" data-toggle="${c.id}">${escapeHtml(c.title)}</div>
+        ${c.page ? `<div class="page-badge">صفحہ ${toUrduNum(c.page)}</div>` : ''}
+        <div class="chapter-date">${formatDate(c.doneDate)}</div>
+        <div class="arrow ${isOpen ? 'open' : ''}" data-toggle="${c.id}">◀</div>
+      </div>
+      <div class="chapter-body ${isOpen ? 'open' : ''}">
+        <div class="page-row">
+          <label>ختم شدہ صفحہ نمبر:</label>
+          <input type="number" class="page-input" data-page="${c.id}" value="${c.page || ''}" placeholder="مثلاً ۴۵">
+        </div>
+        <div class="recall-label">اس باب میں کیا ہوا؟ کتاب دیکھے بغیر اپنے الفاظ میں لکھیں:</div>
+        <textarea data-notes="${c.id}" placeholder="یہاں لکھیں...">${escapeHtml(c.notes)}</textarea>
+        <div class="body-actions">
+          <button class="del-link" data-delete="${c.id}">باب حذف کریں</button>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="save-status" data-status="${c.id}">محفوظ ہو گیا</span>
+            <button class="btn small" data-save="${c.id}">محفوظ کریں</button>
+          </div>
+        </div>
+      </div>
+    `;
+    listEl.appendChild(div);
+  });
+
+  // wire events
+  listEl.querySelectorAll('[data-check]').forEach(el => {
+    el.addEventListener('click', (e) => { e.stopPropagation(); toggleDone(el.dataset.check); });
+  });
+  listEl.querySelectorAll('[data-toggle]').forEach(el => {
+    el.addEventListener('click', () => toggleOpen(el.dataset.toggle));
+  });
+  listEl.querySelectorAll('[data-notes]').forEach(el => {
+    el.addEventListener('input', () => updateNotes(el.dataset.notes, el.value));
+  });
+  listEl.querySelectorAll('[data-page]').forEach(el => {
+    el.addEventListener('input', () => {
+      const c = chapters.find(c => c.id === el.dataset.page);
+      if (c) c.page = el.value;
+    });
+  });
+  listEl.querySelectorAll('[data-save]').forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.save;
+      const statusEl = listEl.querySelector(`[data-status="${id}"]`);
+      saveNotes(id, statusEl);
+    });
+  });
+  listEl.querySelectorAll('[data-delete]').forEach(el => {
+    el.addEventListener('click', () => deleteChapter(el.dataset.delete));
+  });
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+document.getElementById('addBtn').addEventListener('click', addChapter);
+input.addEventListener('keypress', (e) => { if (e.key === 'Enter') addChapter(); });
+
+loadChapters();
+</script>
+</body>
+</html>
